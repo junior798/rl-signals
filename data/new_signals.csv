@@ -1,1 +1,4 @@
 signal_id,source,signal_type,company,company_key,city,province,date,amount,points,detail,url,added_on
+e5791c4ac72ea677,canadabuys,sold_equipment_to_gov,FACTORY OUTLET TRAILERS INC,factory outlet trailers|AB,High River,AB,2026-11-26,2000000.0,10,"Sold equipment to the federal government: SA E60HP-19TRLR-008-HP Factory Outlet Trailers inc. ($2,000,000)",,2026-12-01
+03563c6a8b9e332d,canadabuys,sold_equipment_to_gov,FACTORY OUTLET TRAILERS INC,factory outlet trailers|AB,High River,AB,2026-11-30,1000000.0,10,"Sold equipment to the federal government: SA E60HP- 23FLAT-005-HP Factory Outlet Trailers inc. ($1,000,000)",,2026-12-01
+b45ed46419132b12,canadabuys,sold_equipment_to_gov,WATERS LIMITED/WATERS LIMITEE,waters waters|ON,Mississauga,ON,2026-11-19,518702.5,10,"Sold equipment to the federal government: PR24868 23240-270155 High Pressure Gravimetric Sorption Analyzer ($518,702)",,2026-12-01
