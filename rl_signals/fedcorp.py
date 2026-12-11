@@ -6,7 +6,7 @@ the file only fills in incorporation dates and lets Supabase notice when a compa
 already tracking turns two years old.
 
 Output: output/fedcorp.psv with one line per corporation:
-    name_key|incorporated|province|city|corporation_number|business_number
+    name_key|corporate_name|incorporated|province|city|corporation_number|business_number
 
 The file is published as a GitHub release asset (tag "fedcorp") rather than committed,
 because it changes daily and is about 15 MB.
@@ -50,6 +50,7 @@ def build(out_path: Path) -> int:
     inc = pd.to_datetime(d["Anniversary date"], errors="coerce").dt.strftime("%Y-%m-%d").fillna("")
     out = pd.DataFrame({
         "k": d.k,
+        "name": d["Corporate name - form 1"].fillna("").str.replace("|", " ", regex=False).str.slice(0, 120),
         "inc": inc,
         "prov": d["Province/territory"].fillna(""),
         "city": d["City/town"].fillna("").str.replace("|", " ", regex=False).str.slice(0, 60),
