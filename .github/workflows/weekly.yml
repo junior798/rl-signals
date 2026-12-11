@@ -39,6 +39,14 @@ jobs:
         if: always()
         run: |
           python -m rl_signals direct --days "${{ inputs.direct_days || '14' }}" --sources "${{ inputs.direct_sources || 'all' }}"
+      - name: Federal corporations register (compact file, published as a release asset)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m rl_signals.fedcorp output/fedcorp.psv
+          gh release view fedcorp >/dev/null 2>&1 || gh release create fedcorp --title "Federal corporations register (compact)" --notes "Rebuilt every Monday by the weekly job. Pulled by Supabase load_fedcorp()." --latest=false
+          gh release upload fedcorp output/fedcorp.psv --clobber
       - name: Save new signals for n8n
         if: always()
         run: |

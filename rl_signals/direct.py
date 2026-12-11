@@ -737,7 +737,9 @@ def bc_liquor(o: Out, days: int):
 # ---------------------------------------------------------------- Ontario surgical and imaging centres (s169, s171, s173)
 def ichsc(o: Out, days: int):
     meta = get("https://data.ontario.ca/api/3/action/package_show?id=integrated-community-health-services-centres-ichsc-locations").json()
-    res = [x for x in meta["result"]["resources"] if str(x.get("url", "")).endswith(".csv") and not str(x.get("url", "")).endswith("_fr.csv")]
+    # Ontario renamed the French copy from *_fr.csv to *_french.csv in Nov 2026; keep only the English file.
+    res = [x for x in meta["result"]["resources"] if str(x.get("url", "")).endswith(".csv")
+           and not re.search(r"_(fr|french)\.csv$", str(x.get("url", "")), re.I)]
     res.sort(key=lambda x: x.get("last_modified") or "")
     c = pd.read_csv(io.BytesIO(get(res[-1]["url"]).content), dtype=str, encoding_errors="replace").fillna("")
     surg = re.compile(r"surg|cataract|endoscop|plastic", re.I)
